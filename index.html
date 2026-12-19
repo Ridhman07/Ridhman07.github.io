@@ -4,69 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ridhman Kaur | Portfolio</title>
-<meta name="claude:search" content="Personal portfolio of Ridhman Kaur, a final-year MCA student focused on Python and Generative AI. A single scrolling page with an intro, selected projects (LLM extraction, multi-agent research, ML classification, data pipelines), skills, education and contact links. Clean editorial layout with a code-style profile block.">
+<meta name="claude:search" content="Portfolio of Ridhman Kaur, a final-year MCA student building Python and Generative AI projects. Three case studies: structured LLM extraction with validation, a multi-agent research pipeline, and Airtrace, a PySpark big-data pipeline with a Streamlit dashboard. Bold editorial layout with key numbers for each project, skills, education and contact links.">
 <style>
 :root{
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#f1f4f7; --surface:#ffffff; --ink:#15202e; --muted:#4f5f72; --line:#d3dbe4; --accent:#0a6b6b; --accent-ink:#ffffff; --code-bg:#14212f; --code-ink:#dbe7f3; --code-key:#7fd4cb; --code-str:#f2c879;
+  --bg:#ffffff; --panel:#f3f5f8; --ink:#0b1220; --muted:#506074; --line:#dbe1e9; --accent:#c2410c; --accent-ink:#ffffff;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#0f1823; --surface:#16222f; --ink:#e7edf4; --muted:#a3b2c3; --line:#2a3a4b; --accent:#6fd3cb; --accent-ink:#0f1823; --code-bg:#0a121b; --code-ink:#dbe7f3; --code-key:#7fd4cb; --code-str:#f2c879;
+    --bg:#0c1118; --panel:#141c27; --ink:#eef2f7; --muted:#a2b0c1; --line:#263243; --accent:#ff9a6b; --accent-ink:#0c1118;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0f1823; --surface:#16222f; --ink:#e7edf4; --muted:#a3b2c3; --line:#2a3a4b; --accent:#6fd3cb; --accent-ink:#0f1823; --code-bg:#0a121b; --code-ink:#dbe7f3; --code-key:#7fd4cb; --code-str:#f2c879;
+  --bg:#0c1118; --panel:#141c27; --ink:#eef2f7; --muted:#a2b0c1; --line:#263243; --accent:#ff9a6b; --accent-ink:#0c1118;
   color-scheme:dark;
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 a{color:var(--accent);text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:3px}
-.wrap{max-width:860px;margin:0 auto;padding:0 22px}
-nav{padding:20px 0;display:flex;gap:22px;flex-wrap:wrap;align-items:center;font-size:15px}
-nav .home{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:3px}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style",Palatino,"Times New Roman",serif;line-height:1.1;margin:0}
+nav{display:flex;gap:22px;flex-wrap:wrap;align-items:center;padding:22px 0;font-size:15px}
+nav .home{margin-right:auto;font-weight:700;color:var(--ink);text-decoration:none}
 nav a{color:var(--muted);text-decoration:none}
 nav a:hover{color:var(--ink)}
-h1,h2,h3{font-family:"Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;line-height:1.15;margin:0}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:44px 0 64px}
-h1{font-size:clamp(40px,7vw,64px);letter-spacing:-.02em;margin-bottom:18px}
-.lede{font-size:19px;color:var(--muted);max-width:34em;margin:0 0 22px}
+.hero{padding:56px 0 72px}
+h1{font-size:clamp(48px,10vw,104px);letter-spacing:-.03em;margin-bottom:22px}
+h1 span{color:var(--accent)}
+.lede{font-size:clamp(19px,2.4vw,23px);color:var(--muted);max-width:30em;margin:0 0 28px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:11px 20px;border-radius:6px;font-weight:600;text-decoration:none;font-size:16px}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none;font-size:16px}
 .btn.primary{background:var(--accent);color:var(--accent-ink)}
 .btn.ghost{border:1.5px solid var(--line);color:var(--ink)}
 .btn.ghost:hover{border-color:var(--accent)}
-.code{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:20px 22px;font:14.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;margin:0}
-.code .k{color:var(--code-key)} .code .s{color:var(--code-str)}
-.caption{font-size:14px;color:var(--muted);margin:10px 2px 0}
-section{padding:46px 0;border-top:1px solid var(--line)}
-h2{font-size:30px;margin-bottom:26px}
-.proj{padding:0 0 26px;margin:0 0 26px;border-bottom:1px solid var(--line)}
-.proj:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
-.proj h3{font-size:22px;margin-bottom:4px}
-.proj .stack{color:var(--muted);font-size:15px;margin:0 0 10px}
-.proj p{margin:0 0 10px;max-width:46em}
-.tag{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:1px 11px;font-size:13.5px;color:var(--muted);margin-left:8px;vertical-align:middle}
-dl.skills{display:grid;grid-template-columns:190px 1fr;gap:14px 24px;margin:0}
-dl.skills dt{font-weight:700}
-dl.skills dd{margin:0;color:var(--muted)}
-.edu{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:14px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,4vw,40px);margin-bottom:34px}
+.case{display:grid;grid-template-columns:70px 1fr;gap:6px 20px;padding-bottom:44px;margin-bottom:44px;border-bottom:1px solid var(--line)}
+.case:last-of-type{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.num{font-family:Georgia,serif;font-size:44px;line-height:1;color:var(--accent)}
+.case h3{font-size:clamp(24px,3.2vw,31px);margin-bottom:6px}
+.stack{color:var(--muted);font-size:15px;margin:0 0 14px}
+.case p{margin:0 0 14px;max-width:44em}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+.stat{background:var(--panel);border-radius:8px;padding:12px 18px;min-width:130px}
+.stat b{display:block;font-family:Georgia,serif;font-size:26px;line-height:1.1}
+.stat span{font-size:14px;color:var(--muted)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.skill{background:var(--panel);border-radius:10px;padding:18px 20px}
+.skill h3{font-size:19px;margin-bottom:8px}
+.skill p{margin:0;color:var(--muted);font-size:16px}
+.edu{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:16px}
 .edu strong{display:block}
-.edu span.m{color:var(--muted)}
-ul.plain{margin:0;padding-left:20px}
+.edu .m{color:var(--muted)}
+ul.plain{margin:18px 0 0;padding-left:20px}
 ul.plain li{margin-bottom:6px}
-.contact p{max-width:40em;color:var(--muted);margin:0 0 18px}
-footer{padding:30px 0 44px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
-@media (max-width:760px){
-  .hero{grid-template-columns:1fr;padding-top:24px}
-  dl.skills{grid-template-columns:1fr;gap:2px}
-  dl.skills dd{margin-bottom:12px}
+.contact p{max-width:38em;color:var(--muted);margin:0 0 20px}
+footer{padding:28px 0 46px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media (max-width:640px){
+  .case{grid-template-columns:1fr}
+  .num{font-size:34px}
 }
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
@@ -75,84 +77,82 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:14px;border-top:1px soli
 <div class="wrap">
   <nav aria-label="Main">
     <a class="home" href="#top">Ridhman Kaur</a>
-    <a href="#projects">Projects</a>
+    <a href="#work">Work</a>
     <a href="#skills">Skills</a>
     <a href="#education">Education</a>
     <a href="#contact">Contact</a>
   </nav>
 
   <header class="hero" id="top">
-    <div>
-      <h1>Ridhman Kaur</h1>
-      <p class="lede">I’m a final-year MCA student who builds with Python and Generative AI. My projects turn messy text into structured data, and I care about checking that the output is actually right.</p>
-      <div class="btns">
-        <a class="btn primary" href="#projects">See my projects</a>
-        <a class="btn ghost" href="https://github.com/Ridhman07">GitHub</a>
-        <a class="btn ghost" href="https://www.linkedin.com/in/ridhman-kaur">LinkedIn</a>
-      </div>
-    </div>
-    <div>
-<pre class="code" aria-label="Profile summary shown as a JSON object"><span>{</span>
-  <span class="k">"name"</span>: <span class="s">"Ridhman Kaur"</span>,
-  <span class="k">"studying"</span>: <span class="s">"MCA, final year"</span>,
-  <span class="k">"school"</span>: <span class="s">"Thapar Institute"</span>,
-  <span class="k">"focus"</span>: [<span class="s">"Python"</span>, <span class="s">"Generative AI"</span>],
-  <span class="k">"builds"</span>: <span class="s">"validated LLM output"</span>,
-  <span class="k">"open_to"</span>: <span class="s">"internships"</span>
-<span>}</span></pre>
-      <p class="caption">A profile in the same shape my LLM projects return: structured, and checked against a schema.</p>
+    <h1>Ridhman <span>Kaur</span></h1>
+    <p class="lede">Final-year MCA student building with Python and Generative AI. I turn messy data, from text to satellite fire detections, into results that can be checked.</p>
+    <div class="btns">
+      <a class="btn primary" href="#work">See my work</a>
+      <a class="btn ghost" href="https://github.com/Ridhman07">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ridhman-kaur">LinkedIn</a>
     </div>
   </header>
 
-  <section id="projects">
-    <h2>Projects</h2>
+  <section id="work">
+    <h2>Selected work</h2>
 
-    <article class="proj">
-      <h3>Structured LLM Extraction and Validation Pipeline</h3>
-      <p class="stack">Python, Pydantic, LLM APIs, NLP</p>
-      <p>A type-safe workflow that binds LLM responses to Pydantic schemas, so unstructured text becomes deterministic JSON instead of brittle regex parsing. When a response fails validation, the errors go back to the model for up to 3 retries. It also includes an NLP review auditor with typed classification and confidence scores between 0.0 and 1.0.</p>
-      <p><a href="https://github.com/Ridhman07/Structured-LLM-Extraction-Pipeline">View on GitHub</a></p>
+    <article class="case">
+      <div class="num">01</div>
+      <div>
+        <h3>Structured LLM Extraction and Validation Pipeline</h3>
+        <p class="stack">Python · Pydantic · LLM APIs · NLP</p>
+        <p>Language models like to answer in free text. This workflow binds every response to a Pydantic schema, so unstructured text comes back as deterministic JSON instead of something fragile regex has to untangle. When a response fails validation, the errors go back to the model so it can fix itself.</p>
+        <div class="stats">
+          <div class="stat"><b>3</b><span>retries per response</span></div>
+          <div class="stat"><b>0.0–1.0</b><span>confidence scores</span></div>
+        </div>
+        <p>It also includes an NLP review auditor with typed classification and bounded confidence scoring.</p>
+        <p><a href="https://github.com/Ridhman07/Structured-LLM-Extraction-Pipeline">View on GitHub</a></p>
+      </div>
     </article>
 
-    <article class="proj">
-      <h3>Autonomous Multi-Agent Deep Research Pipeline</h3>
-      <p class="stack">Python, LLM agents, Asyncio</p>
-      <p>A planner, parallel crawler and publisher agent pipeline that retrieves web pages and local documents (PDF, Markdown, CSV) and writes citation-backed research reports. I configured an asynchronous runner for literature benchmarking and set up several model providers: OpenAI, local Ollama and OpenAI-compatible servers.</p>
-      <p><a href="https://github.com/Ridhman07/Autonomous-MultiAgent-Researcher">View on GitHub</a></p>
+    <article class="case">
+      <div class="num">02</div>
+      <div>
+        <h3>Autonomous Multi-Agent Deep Research Pipeline</h3>
+        <p class="stack">Python · LLM agents · Asyncio</p>
+        <p>A planner, a parallel crawler and a publisher work together to retrieve web pages and local documents (PDF, Markdown, CSV) and write citation-backed research reports. I configured the asynchronous runner for literature benchmarking and set up several model providers.</p>
+        <div class="stats">
+          <div class="stat"><b>3</b><span>agent roles</span></div>
+          <div class="stat"><b>3</b><span>provider types: OpenAI, Ollama, compatible servers</span></div>
+        </div>
+        <p><a href="https://github.com/Ridhman07/Autonomous-MultiAgent-Researcher">View on GitHub</a></p>
+      </div>
     </article>
 
-    <article class="proj">
-      <h3>HyNieSVM: fake review detection</h3>
-      <p class="stack">Python, Scikit-learn, NLP</p>
-      <p>A hybrid classifier that combines transformer-based text representations with a Linear SVM. I handled preprocessing, feature extraction, training and evaluation, and compared approaches. It reaches 94.72% accuracy and a 94.69% F1-score.</p>
-    </article>
-
-    <article class="proj">
-      <h3>Large-scale traffic data analytics pipeline</h3>
-      <p class="stack">Python, PySpark, SQL, Apache Spark</p>
-      <p>A pipeline that processes 166M+ traffic sensor records from 4,810 sensors: ingestion, cleaning, schema validation, transformation and aggregation. I also investigated missing and anomalous records to make the results more reliable.</p>
-    </article>
-
-    <article class="proj">
-      <h3>Vehicle health monitoring system <span class="tag">In progress</span></h3>
-      <p class="stack">Arduino, ESP32, Python, sensors</p>
-      <p>An embedded system that reads vehicle sensor data to monitor condition and catch potential faults early.</p>
+    <article class="case">
+      <div class="num">03</div>
+      <div>
+        <h3>Airtrace: stubble burning and PM2.5</h3>
+        <p class="stack">Python · PySpark · Spark MLlib · Streamlit</p>
+        <p>Do fires whose smoke blows toward a city matter more than fires in other directions? Airtrace joins NASA fire detections, CPCB air-quality data and hourly weather for six North Indian cities, builds wind-aware upwind features within 300 km, and tests next-day PM2.5 forecasting with Linear Regression, Random Forest and GBT models. Splits are checked to avoid leakage, and a read-only Streamlit dashboard presents the results alongside a Spark vs pandas benchmark.</p>
+        <div class="stats">
+          <div class="stat"><b>1.4M+</b><span>fire detections</span></div>
+          <div class="stat"><b>315K+</b><span>hourly weather rows</span></div>
+          <div class="stat"><b>6</b><span>cities</span></div>
+        </div>
+        <p><a href="https://github.com/Ridhman07/airtrace">View on GitHub</a></p>
+      </div>
     </article>
   </section>
 
   <section id="skills">
     <h2>Skills</h2>
-    <dl class="skills">
-      <dt>Languages</dt><dd>Python, Java, JavaScript, C/C++, SQL</dd>
-      <dt>Generative AI</dt><dd>LLM APIs (OpenAI), structured outputs, schema validation, multi-agent workflows, local LLMs (Ollama), NLP</dd>
-      <dt>Python libraries</dt><dd>Pydantic, Asyncio, Scikit-learn, Pandas, NumPy, PySpark</dd>
-      <dt>Tools</dt><dd>Git, GitHub, Linux, Bash, AWS (Cloud Foundations), Power BI, Excel, Jupyter</dd>
-      <dt>Fundamentals</dt><dd>Data structures, algorithms, OOP, debugging, software testing, DBMS</dd>
-    </dl>
+    <div class="skills">
+      <div class="skill"><h3>Languages</h3><p>Python, JavaScript, Java, C/C++, SQL</p></div>
+      <div class="skill"><h3>Generative AI</h3><p>LLM APIs (OpenAI), structured outputs, schema validation, multi-agent workflows, local LLMs (Ollama)</p></div>
+      <div class="skill"><h3>Data</h3><p>PySpark, Spark MLlib, Pandas, NumPy, Scikit-learn, Streamlit, Plotly</p></div>
+      <div class="skill"><h3>Web and tools</h3><p>HTML, CSS, REST API fundamentals, Git, GitHub, Linux, AWS (Cloud Foundations)</p></div>
+    </div>
   </section>
 
   <section id="education">
-    <h2>Education and certifications</h2>
+    <h2>Education</h2>
     <div class="edu"><div><strong>Master of Computer Applications</strong>Thapar Institute of Engineering and Technology, Patiala</div><span class="m">2025 to 2027 (expected) · CGPA 7.78 / 10</span></div>
     <div class="edu"><div><strong>Bachelor of Computer Applications</strong>Khalsa College for Women, Ludhiana</div><span class="m">2022 to 2025 · 81.19%</span></div>
     <ul class="plain">
@@ -163,8 +163,8 @@ footer{padding:30px 0 44px;color:var(--muted);font-size:14px;border-top:1px soli
   </section>
 
   <section id="contact" class="contact">
-    <h2>Get in touch</h2>
-    <p>I’m looking for internships in AI and software development. The quickest way to reach me is email.</p>
+    <h2>Let’s talk</h2>
+    <p>I’m looking for internships and entry-level roles in AI and software development. Email is the quickest way to reach me.</p>
     <div class="btns">
       <a class="btn primary" href="mailto:ridhman15@gmail.com">Email me</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/ridhman-kaur">LinkedIn</a>
